@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BOOKSPHERE:Smart Library</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+
+<div class="logo">
+📚 BOOKSPHERE
+</div>
+
+<div class="links">
+
+<a href="/" class="{% if request.path == '/' %}active{% endif %}">Home</a>
+
+<a href="/books" class="{% if request.path == '/books' %}active{% endif %}">Books</a>
+
+<a href="/issue" class="{% if request.path == '/issue' %}active{% endif %}">Issue</a>
+
+<a href="/records" class="{% if request.path == '/records' %}active{% endif %}">Records</a>
+
+<a href="/digital" class="{% if request.path == '/digital' %}active{% endif %}">Digital</a>
+
+</div>
+
+</nav>
+
+
+   <div class="container">
+
+<div class="hero">
+
+<h1>📚 BOOKSPHERE : Smart Library</h1>
+
+<p class="intro">
+Transforming traditional library management into a modern digital experience.
+</p>
+
+<div class="menu">
+<a href="/books"><button>📖 View Books</button></a>
+<a href="/issue"><button>📝 Issue Book</button></a>
+<a href="/records"><button>📋 Records</button></a>
+<a href="/digital"><button>💻 Digital Library</button></a>
+</div>
+
+<div class="stats">
+
+<div class="card">
+<h2>{{ total_books }}</h2>
+<p>Books Available</p>
+</div>
+
+<div class="card">
+<h2>{{ issued_books }}</h2>
+<p>Books Issued</p>
+</div>
+
+<div class="card">
+<h2>{{ available_books }}</h2>
+<p>Authors Listed</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+</body>
+</html>

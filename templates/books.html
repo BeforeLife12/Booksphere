@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Book Catalog</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="back-btn">
+    <a href="/">🏠 Back to Home</a>
+</div>
+
+<nav class="navbar">
+
+    <div class="logo">
+        📚 Smart Library
+    </div>
+
+    <div class="links">
+
+        <a href="/" class="{% if request.path == '/' %}active{% endif %}">Home</a>
+
+        <a href="/books" class="{% if request.path == '/books' %}active{% endif %}">Books</a>
+
+        <a href="/issue" class="{% if request.path == '/issue' %}active{% endif %}">Issue</a>
+
+        <a href="/records" class="{% if request.path == '/records' %}active{% endif %}">Records</a>
+
+        <a href="/digital" class="{% if request.path == '/digital' %}active{% endif %}">Digital</a>
+
+    </div>
+
+</nav>
+
+<div class="books-page">
+
+    <h1 class="page-title">📚 Library Books</h1>
+
+    <!-- ONE Search Bar -->
+    <div class="search-container">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="🔍 Search by title or author..."
+            onkeyup="searchBooks()">
+
+    </div>
+
+    <!-- Books List -->
+
+    <div class="books-container">
+
+        {% for book in books %}
+
+        <div class="book-card">
+
+            <div class="book-icon">
+                📘
+            </div>
+
+            <div class="book-details">
+
+                <h2>{{ book[1] }}</h2>
+
+                <p><strong>Author:</strong> {{ book[2] }}</p>
+
+                {% if book[3] == 'Available' %}
+
+                <p class="available">✅ Available</p>
+
+                {% else %}
+
+                <p class="issued">❌ Issued</p>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+<script>
+
+function searchBooks(){
+
+    let input = document.getElementById("searchInput").value.toLowerCase();
+
+    let cards = document.getElementsByClassName("book-card");
+
+    for(let i = 0; i < cards.length; i++){
+
+        let text = cards[i].innerText.toLowerCase();
+
+        if(text.includes(input))
+            cards[i].style.display = "flex";
+        else
+            cards[i].style.display = "none";
+    }
+
+}
+
+</script>
+
+</body>
+
+</html>

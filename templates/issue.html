@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Issue Book</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div id="popup" class="popup-bg">
+        {% for category,message in messages %}
+           <div class="popup {{ category }}">
+            {% if category=="danger" %}
+            <img src="{{ url_for('static', filename='images.png') }}" class="warning-icon">
+            {% endif %}
+            <h2>
+            {% if category=="danger" %}
+            ❌ Warning
+             {% else %}
+             ✅ Success
+             {% endif %}
+            </h2>
+            <p>{{ message|safe }}</p>
+            <button onclick="closePopup()">
+                 OK
+                </button>
+            </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+
+    <div class="back-btn">
+
+<a href="/">🏠 Back to Home</a>
+
+</div>
+    <nav class="navbar">
+
+<div class="logo">
+📚 Smart Library
+</div>
+
+<div class="links">
+
+<a href="/" class="{% if request.path == '/' %}active{% endif %}">Home</a>
+
+<a href="/books" class="{% if request.path == '/books' %}active{% endif %}">Books</a>
+
+<a href="/issue" class="{% if request.path == '/issue' %}active{% endif %}">Issue</a>
+
+<a href="/records" class="{% if request.path == '/records' %}active{% endif %}">Records</a>
+
+<a href="/digital" class="{% if request.path == '/digital' %}active{% endif %}">Digital</a>
+
+</div>
+
+</nav>
+
+
+    <div class="container">
+
+        <h1>📝 Issue Book</h1>
+        <br><br>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %} 
+           {% for category, message in messages %}
+              <div class="warning-box">
+                 {{ message }}
+
+                 <br><br>
+
+                 <a href="/digital" class="pdf-btn">
+                📖 Open Digital Library
+                 </a>
+
+              </div>
+
+           {% endfor %}
+
+        {% endif %}
+        {% endwith %}
+
+        <form method="POST">
+
+            <label>Student Name</label>
+            <br>
+            <input type="text" name="student" required>
+            <br><br>
+
+            <label>Class</label>
+            <br>
+            <input type="text" name="class" required>
+            <br><br>
+
+            <label>Section</label>
+            <br>
+            <input type="text" name="section" required>
+            <br><br>
+
+            <label>Book Name</label>
+            <input
+            type="text"
+            name="book"
+            value="{{ selected_book }}"
+            required>
+
+            <button type="submit">
+                📚 Issue Book
+            </button>
+
+        </form>
+
+    </div>
+    <script>
+    function closePopup() {
+        document.getElementById("popup").style.display = "none";
+        }
+        </script>
+
+</body>
+
+</body>
+</html>
